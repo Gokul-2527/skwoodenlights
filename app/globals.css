@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/fonts/EBGaramond-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 700; /* variable font weight range */
+  font-style: normal;
+}
+
+/* Italic */
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/fonts/EBGaramond-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 700;
+  font-style: italic;
+}
+
+/* Apply globally */
+body {
+  font-family: 'EB Garamond', serif;
+}
+/* globals.css */
+@keyframes navBorderSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.nav-border-wrapper {
+  position: relative;
+  padding: 2px; /* Border thickness */
+  border-radius: 9999px; /* Pill shape */
+  overflow: hidden;
+  display: inline-block;
+}
+
+.nav-border-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Gradient matching your red/black theme */
+  background: linear-gradient(
+    to right, 
+    transparent, 
+    #dc2626, /* red-600 */
+    #ef4444, /* red-500 */
+    transparent
+  );
+  animation: navBorderSlide 2s linear infinite;
+}
+
+.nav-border-content {
+  position: relative;
+  background: white;
+  border-radius: 9999px;
+  padding: 4px 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
